@@ -1,11 +1,9 @@
 class Solution {
+    public int climb(int n,int a,int b){
+        if(n==0) return b;
+        return climb(n-1,b,a+b);
+    }
     public int climbStairs(int n) {
-        int a = 0,b =1;
-        for(int i=0;i<n;i++){
-            int temp=a+b;
-            a=b;
-            b=temp;
-        }
-        return b;
+        return climb(n,0,1);
     }
 }
