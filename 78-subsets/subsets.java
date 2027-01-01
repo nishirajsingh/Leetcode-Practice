@@ -1,18 +1,18 @@
 class Solution {
-     public void helper(int idx,List<Integer> temp,List<List<Integer>> ans,int[] nums){
-        if(idx==nums.length){
-            ans.add(new ArrayList<>(temp));
+    public void ss(int[] nums,int i,List<Integer> temp,List<List<Integer>>res){
+        if(i==nums.length){
+            res.add(new ArrayList<>(temp));
             return;
         }
-        temp.add(nums[idx]);
-        helper(idx+1, temp, ans, nums);
+        temp.add(nums[i]);
+        ss(nums,i+1,temp,res);
         temp.remove(temp.size()-1);
-        helper(idx+1,temp,ans,nums);
+        ss(nums,i+1,temp,res);
     }
-    public List<List<Integer>> subsets(int nums[]) {
-        List<List<Integer>> ans = new ArrayList<>();
+    public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> res = new ArrayList<>();
         List<Integer> temp = new ArrayList<>();
-        helper(0,temp,ans,nums);
-        return ans;
+        ss(nums,0,temp,res);
+        return res;
     }
 }
